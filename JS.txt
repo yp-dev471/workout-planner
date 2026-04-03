@@ -1,0 +1,53 @@
+// Load saved data on page load
+window.onload = function () {
+  var savedList = localStorage.getItem("plans");
+
+  if (savedList) {
+    document.getElementById("list").innerHTML = savedList;
+  }
+};
+
+// Add a new plan
+function addPlan() {
+
+  var input = document.getElementById("userInput").value.trim();
+
+  if (input === "") {
+    alert("Please enter something!");
+    return;
+  }
+
+  var li = document.createElement("li");
+
+  li.innerHTML = input + " <button onclick='deleteItem(this)'>X</button>";
+
+  // Toggle completion
+  li.onclick = function () {
+    li.classList.toggle("done");
+    saveData();
+  };
+
+  document.getElementById("list").appendChild(li);
+
+  document.getElementById("userInput").value = "";
+
+  saveData();
+}
+
+// Delete a plan
+function deleteItem(button) {
+  button.parentElement.remove();
+  saveData();
+}
+
+// Save the list to localStorage
+function saveData() {
+  localStorage.setItem("plans", document.getElementById("list").innerHTML);
+}
+
+// Press Enter to add plan
+document.getElementById("userInput").addEventListener("keypress", function (event) {
+  if (event.key === "Enter") {
+    addPlan();
+  }
+});
